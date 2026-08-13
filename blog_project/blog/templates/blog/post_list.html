@@ -1,0 +1,31 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+
+<p>
+    Filter by category:
+    <a href="{% url 'post_list' %}">All</a>
+    {% for cat in categories %}
+        | <a href="{% url 'posts_by_category' cat.id %}">{{ cat.name }}</a>
+    {% endfor %}
+</p>
+
+{% if current_category %}
+    <h2>Category: {{ current_category.name }}</h2>
+{% endif %}
+
+<a href="{% url 'post_create' %}">+ New Post</a>
+
+<ul>
+{% for post in posts %}
+    <li>
+        <strong>{{ post.title }}</strong> — {{ post.category.name }}
+        ({{ post.created_at|date:"M d, Y" }})
+        <a href="{% url 'post_edit' post.pk %}">Edit</a>
+        <a href="{% url 'post_delete' post.pk %}">Delete</a>
+    </li>
+{% empty %}
+    <li>No posts yet.</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

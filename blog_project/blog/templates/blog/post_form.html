@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h2>{% if post %}Edit Post{% else %}New Post{% endif %}</h2>
+<form method="post">
+    {% csrf_token %}
+    <p>
+        <label>Title:</label><br>
+        <input type="text" name="title" value="{{ post.title|default:'' }}" required>
+    </p>
+    <p>
+        <label>Content:</label><br>
+        <textarea name="content" required>{{ post.content|default:'' }}</textarea>
+    </p>
+    <p>
+        <label>Category:</label><br>
+        <select name="category" required>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if post.category_id == cat.id %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
